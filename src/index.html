@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    />
+    <title>API Usage Monitor</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./main.ts"></script>
+  
+    <!-- Fallback: show JS errors instead of black screen -->
+    <div id="error-fallback" style="display:none;position:fixed;inset:0;background:#0a0e17;color:#e2e8f0;font-family:monospace;padding:40px;white-space:pre-wrap;overflow:auto;z-index:9999"></div>
+    <script>window.addEventListener('error',function(e){var d=document.getElementById('error-fallback');if(d){d.style.display='block';d.textContent='RENDERER ERROR:\n'+e.message+'\n\n'+e.filename+':'+e.lineno+':'+e.colno+'\n\nOpen DevTools (Ctrl+Shift+I) for full stack trace.'}})</script>
+</body>
+</html>
